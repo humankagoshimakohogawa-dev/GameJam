@@ -413,50 +413,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!1 &1380646718
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1380646720}
-  - component: {fileID: 1380646719}
-  m_Layer: 0
-  m_Name: ButtonManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1380646719
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1380646718}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45765ed34a2902347ad9a0421515f5c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonManagerScript
---- !u!4 &1380646720
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1380646718}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1540087105
 GameObject:
   m_ObjectHideFlags: 0
@@ -606,6 +562,7 @@ GameObject:
   - component: {fileID: 1644525463}
   - component: {fileID: 1644525462}
   - component: {fileID: 1644525461}
+  - component: {fileID: 1644525464}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -677,7 +634,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1380646719}
+      - m_Target: {fileID: 1644525464}
         m_TargetAssemblyTypeName: ButtonManagerScript, Assembly-CSharp
         m_MethodName: ToTitle
         m_Mode: 1
@@ -727,6 +684,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1644525459}
   m_CullTransparentMesh: 1
+--- !u!114 &1644525464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644525459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45765ed34a2902347ad9a0421515f5c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonManagerScript
 --- !u!1 &1772906852
 GameObject:
   m_ObjectHideFlags: 0
@@ -815,8 +784,8 @@ Canvas:
   m_GameObject: {fileID: 1772906852}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
+  m_RenderMode: 1
+  m_Camera: {fileID: 846312055}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -830,6 +799,57 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1 &1917941392
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1917941394}
+  - component: {fileID: 1917941393}
+  m_Layer: 0
+  m_Name: BGMmanager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1917941393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917941392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58784d8b713656a44ac9bdc4b7968e13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BGMManagerScript
+  titleBgmClip: {fileID: 8300000, guid: 0f5bb5627863c4b46a59c85580bbee0b, type: 3}
+  gameBgmClip: {fileID: 8300000, guid: a3ad118c8b3ed714c9433b268dd9d97c, type: 3}
+  resultBgmClip: {fileID: 8300000, guid: 6fc545d6d0293a64d90caa467234e2ed, type: 3}
+  clickButtonClip: {fileID: 8300000, guid: 6fe997a5f3a007940bde2feaa454b424, type: 3}
+  moleClickClip: {fileID: 8300000, guid: b8fe6a2a600b89742b352fa732030f80, type: 3}
+  missClip: {fileID: 8300000, guid: e5d6b9015df7d414393794ab2959ec00, type: 3}
+  trueClickClip: {fileID: 8300000, guid: a50222a21a2411047885a562eff11682, type: 3}
+--- !u!4 &1917941394
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917941392}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.01105, y: 0.475, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2034531700
 GameObject:
   m_ObjectHideFlags: 0
@@ -1155,7 +1175,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 846312056}
-  - {fileID: 1380646720}
   - {fileID: 222407363}
   - {fileID: 1772906853}
   - {fileID: 2071171892}
+  - {fileID: 1917941394}
