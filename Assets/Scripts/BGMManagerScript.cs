@@ -16,8 +16,22 @@ public class BGMManagerScript : MonoBehaviour
     [SerializeField] AudioClip missClip;
     [SerializeField] AudioClip trueClickClip;
 
-    AudioSource bgmSource;
-    AudioSource seSource;
+    AudioSource titleBgmSource;
+    AudioSource gameBgmSource;
+
+    AudioSource resultBgmSource;
+    AudioSource clickButtonSource;
+    AudioSource clickMoleSource;
+    AudioSource missSource;
+    AudioSource trueSource;
+
+    public enum SEType
+    {
+        ClickButton,
+        MoleClick,
+        Miss,
+        TrueClick
+    }
 
     void Awake()
     {
@@ -32,15 +46,38 @@ public class BGMManagerScript : MonoBehaviour
 
         AudioSource[] sources = GetComponents<AudioSource>();
 
-        bgmSource = sources.Length > 0 ? sources[0] : gameObject.AddComponent<AudioSource>();
-        seSource = sources.Length > 1 ? sources[1] : gameObject.AddComponent<AudioSource>();
+        titleBgmSource = sources.Length > 0 ? sources[0] : gameObject.AddComponent<AudioSource>();
+        gameBgmSource = sources.Length > 1 ? sources[1] : gameObject.AddComponent<AudioSource>();
+        resultBgmSource = sources.Length > 2 ? sources[2] : gameObject.AddComponent<AudioSource>();
+        clickButtonSource = sources.Length > 3 ? sources[3] : gameObject.AddComponent<AudioSource>();
+        clickMoleSource = sources.Length > 4 ? sources[4] : gameObject.AddComponent<AudioSource>();
+        missSource = sources.Length > 5 ? sources[5] : gameObject.AddComponent<AudioSource>();
+        trueSource = sources.Length > 6 ? sources[6] : gameObject.AddComponent<AudioSource>();
 
-        bgmSource.loop = true;
-        bgmSource.spatialBlend = 0f; // 2Dサウンド化
+        titleBgmSource.loop = true;
+        titleBgmSource.spatialBlend = 0f; // 2Dサウンド化
 
-        seSource.loop = false;
-        seSource.volume = 1.0f;       // 音量100%
-        seSource.spatialBlend = 0f;  // 2Dサウンド化
+        gameBgmSource.loop = true;
+        gameBgmSource.spatialBlend = 0f;
+
+        resultBgmSource.loop = true;
+        resultBgmSource.spatialBlend = 0f;
+
+        clickButtonSource.loop = false;
+        clickButtonSource.volume = 1.0f;       // 音量100%
+        clickButtonSource.spatialBlend = 0f;  // 2Dサウンド化
+
+        clickMoleSource.loop = false;
+        clickMoleSource.volume = 1.0f;       // 音量100%
+        clickMoleSource.spatialBlend = 0f;  // 2Dサウンド化
+
+        missSource.loop = false;
+        missSource.volume = 1.0f;       // 音量100%
+        missSource.spatialBlend = 0f;  // 2Dサウンド化
+
+        trueSource.loop = false;
+        trueSource.volume = 1.0f;       // 音量100%
+        trueSource.spatialBlend = 0f;  // 2Dサウンド化
     }
 
     void Start()
@@ -62,38 +99,69 @@ public class BGMManagerScript : MonoBehaviour
 
     public void PlayTitleBGM()
     {
-        if (titleBgmClip == null || bgmSource.clip == titleBgmClip) return;
-        bgmSource.clip = titleBgmClip;
-        bgmSource.Play();
+        if (titleBgmClip == null || titleBgmSource.clip == titleBgmClip) return;
+        titleBgmSource.clip = titleBgmClip;
+        titleBgmSource.Play();
     }
 
     public void PlayGameBGM()
     {
-        if (gameBgmClip == null || bgmSource.clip == gameBgmClip) return;
-        bgmSource.clip = gameBgmClip;
-        bgmSource.Play();
+        if (gameBgmClip == null || gameBgmSource.clip == gameBgmClip) return;
+        gameBgmSource.clip = gameBgmClip;
+        gameBgmSource.Play();
     }
 
     public void PlayResultBGM()
     {
-        if (resultBgmClip == null || bgmSource.clip == resultBgmClip) return;
-        bgmSource.clip = resultBgmClip;
-        bgmSource.Play();
+        if (resultBgmClip == null || resultBgmSource.clip == resultBgmClip) return;
+        resultBgmSource.clip = resultBgmClip;
+        resultBgmSource.Play();
     }
 
-    public void PlayClickButtonSound() => PlaySE(clickButtonClip, "ボタンがクリックされました。");
-    public void PlayMoleClickSound() => PlaySE(moleClickClip, "モグラの穴をたたきました。");
-    public void PlayMissSound() => PlaySE(missClip, "間違えました。");
-    public void PlayTrueClickSound() => PlaySE(trueClickClip, "正解です。");
-
-    private void PlaySE(AudioClip clip, string logMessage)
+    public void PlayClickSound(SEType seType)
     {
-        if (clip == null)
+        switch (seType)
         {
-            Debug.LogWarning("AudioClipがInspectorでセットされていません！");
-            return;
+            case SEType.ClickButton:
+                PlayClickButton();
+                break;
+
+            case SEType.MoleClick:
+                PlayMoleClick();
+                break;
+
+            case SEType.Miss:
+                PlayMiss();
+                break;
+
+            case SEType.TrueClick:
+                PlayTrueClick();
+                break;
         }
-        seSource.PlayOneShot(clip);
-        Debug.Log(logMessage);
     }
+
+    public void PlayClickButton()
+    {
+        if (clickButtonClip == null) return;
+        clickButtonSource.PlayOneShot(clickButtonClip);
+    }
+
+    public void PlayMoleClick()
+    {
+        if (moleClickClip == null) return;
+        clickMoleSource.PlayOneShot(moleClickClip);
+    }
+
+    public void PlayMiss()
+    {
+        if (missClip == null) return;
+        missSource.PlayOneShot(missClip);
+    }
+
+    public void PlayTrueClick()
+    {
+        if (trueClickClip == null) return;
+        trueSource.PlayOneShot(trueClickClip);
+    }
+
 }
