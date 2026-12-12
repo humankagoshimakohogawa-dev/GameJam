@@ -73,7 +73,7 @@ public class ResultManagerF : MonoBehaviour
         {
             best_min[i] = Mathf.FloorToInt(best_time[i] / 60f);
             best_sec[i] = Mathf.FloorToInt(best_time[i] % 60f);
-            best_time_Text[i].text = $"BEST_TIME {best_min[i]:00}:{best_sec[i]:00}";
+            best_time_Text[i].text = $"BEST_TIME{i} {best_min[i]:00}:{best_sec[i]:00}";
         }
 
     }
