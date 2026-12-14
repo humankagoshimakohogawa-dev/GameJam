@@ -34,9 +34,9 @@ public class GameManagerFScript : MonoBehaviour
         CountMoguras();
 
         // モグラが二匹立ったら、モグラ破棄処理を実行
-        if (standingMoguras[0] != null && standingMoguras[1] != null) { Invoke("KillMogura", 1); }
+        if (standingMoguras[0] != null && standingMoguras[1] != null) { Invoke("KillMogura", 0.5f); }
 
-        //ゲームをクリアしたら1秒後にリザルトシーンに遷移
+        //ゲームをクリアしたらデータをセーブ
         if (isGameCleare == true)
             //データのセーブが完了したら1秒後にリザルトシーンに遷移
             if (SetSaveDate())
@@ -73,14 +73,14 @@ public class GameManagerFScript : MonoBehaviour
             MoguraStanderScript moguraStanderScript0 = standingMoguras[0].GetComponent<MoguraStanderScript>();
             moguraStanderScript0.isKilling = true;
             // 立ちモグラ確認配列内のモグラのオブジェクトを1秒待ってから破棄
-            Destroy(standingMoguras[0].gameObject, 1.5f);
+            Destroy(standingMoguras[0].gameObject, 1.0f);
             // 配列もからっぽに戻す
             standingMoguras[0] = null;
             --mogurasCount;
 
             MoguraStanderScript moguraStanderScript1 = standingMoguras[1].GetComponent<MoguraStanderScript>();
             moguraStanderScript1.isKilling = true;
-            Destroy(standingMoguras[1].gameObject, 1.5f);
+            Destroy(standingMoguras[1].gameObject, 1.0f);
             standingMoguras[1] = null;
             --mogurasCount;
         }
