@@ -16,11 +16,6 @@ public class MoguraStanderScript : MonoBehaviour, IPointerClickHandler
     // 自身の撃退が成功したかどうか
     public bool isKilling = false;
 
-    GameObject bgmManager;
-
-    private BGMManagerScript sound;
-
-
     //=============================================================================================
     void Start()
     {
@@ -29,10 +24,6 @@ public class MoguraStanderScript : MonoBehaviour, IPointerClickHandler
 
         // 所得したゲームマネージャーオブジェクトの持つスクリプトを参照して取得
         gameManagerScript = gameManager.GetComponent<GameManagerFScript>();
-
-        // BGMマネージャーのオブジェクトを取得、取得したオブジェクトからスクリプトを取得
-        bgmManager = GameObject.Find("BGMManager");
-        sound = bgmManager.GetComponent<BGMManagerScript>();
     }
 
     //=============================================================================================
@@ -54,7 +45,7 @@ public class MoguraStanderScript : MonoBehaviour, IPointerClickHandler
             if (gameManagerScript.standingMoguras[0] == null)
             {
                 // 効果音再生
-                BGMManagerScript.Instance.PlayClickSound(SEType.MoleClick);
+                SoundManager.instance.PlaySE(SoundManager.instance.MoleClick);
 
                 gameManagerScript.standingMoguras[0] = this.gameObject;
                 isStanding = true;
@@ -62,7 +53,7 @@ public class MoguraStanderScript : MonoBehaviour, IPointerClickHandler
             // 空いていなかったら1番へ
             else if (gameManagerScript.standingMoguras[1] == null)
             {
-                BGMManagerScript.Instance.PlayClickSound(SEType.MoleClick);
+                SoundManager.instance.PlaySE(SoundManager.instance.MoleClick);
 
                 gameManagerScript.standingMoguras[1] = this.gameObject;
                 isStanding = true;

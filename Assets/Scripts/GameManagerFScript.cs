@@ -63,7 +63,7 @@ public class GameManagerFScript : MonoBehaviour
         if (standingMoguras[0].gameObject.tag == standingMoguras[1].gameObject.tag)
         {
             // 効果音再生
-            BGMManagerScript.Instance.PlayClickSound(SEType.TrueClick);
+            SoundManager.instance.PlaySE(SoundManager.instance.TrueClick);
 
             // モグラのスクリプトを参照し、撃退フラグをtrueに
             MoguraStanderScript moguraStanderScript0 = standingMoguras[0].GetComponent<MoguraStanderScript>();
@@ -82,7 +82,7 @@ public class GameManagerFScript : MonoBehaviour
         }
         else if (standingMoguras[0].gameObject.tag != standingMoguras[1].gameObject.tag)
         {
-            BGMManagerScript.Instance.PlayClickSound(SEType.Miss);
+            SoundManager.instance.PlaySE(SoundManager.instance.Miss);
 
             // そうでなければ立ちフラグをfalseにし、立ちモグラ確認配列も再び空に
             MoguraStanderScript moguraStanderScript0 = standingMoguras[0].GetComponent<MoguraStanderScript>();
