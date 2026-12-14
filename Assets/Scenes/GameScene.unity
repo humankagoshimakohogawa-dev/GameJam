@@ -778,6 +778,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManagerFScript
   timer: {fileID: 160312884}
+  sound: {fileID: 915559502}
   mogurasCount: 24
   isGameCleare: 0
   standingMoguras:
