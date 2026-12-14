@@ -7,9 +7,6 @@ public class GameManagerFScript : MonoBehaviour
     [Header("経過時間用スクリプト")]
     [SerializeField] private GameTimerPAKURI timer;
 
-    [Header("BGMマネージャー")]
-    [SerializeField] private BGMManagerScript sound;
-
     [Header("現在残っているモグラの数")]
     public int mogurasCount = 24;
 
@@ -66,7 +63,7 @@ public class GameManagerFScript : MonoBehaviour
         if (standingMoguras[0].gameObject.tag == standingMoguras[1].gameObject.tag)
         {
             // 効果音再生
-            sound.PlayClickSound(SEType.TrueClick);
+            BGMManagerScript.Instance.PlayClickSound(SEType.TrueClick);
 
             // モグラのスクリプトを参照し、撃退フラグをtrueに
             MoguraStanderScript moguraStanderScript0 = standingMoguras[0].GetComponent<MoguraStanderScript>();
@@ -85,7 +82,7 @@ public class GameManagerFScript : MonoBehaviour
         }
         else if (standingMoguras[0].gameObject.tag != standingMoguras[1].gameObject.tag)
         {
-            sound.PlayClickSound(SEType.Miss);
+            BGMManagerScript.Instance.PlayClickSound(SEType.Miss);
 
             // そうでなければ立ちフラグをfalseにし、立ちモグラ確認配列も再び空に
             MoguraStanderScript moguraStanderScript0 = standingMoguras[0].GetComponent<MoguraStanderScript>();

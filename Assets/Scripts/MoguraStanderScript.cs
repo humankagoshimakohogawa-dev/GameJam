@@ -54,7 +54,7 @@ public class MoguraStanderScript : MonoBehaviour, IPointerClickHandler
             if (gameManagerScript.standingMoguras[0] == null)
             {
                 // å¯â âπçƒê∂
-                sound.PlayClickSound(SEType.MoleClick);
+                BGMManagerScript.Instance.PlayClickSound(SEType.MoleClick);
 
                 gameManagerScript.standingMoguras[0] = this.gameObject;
                 isStanding = true;
@@ -62,7 +62,7 @@ public class MoguraStanderScript : MonoBehaviour, IPointerClickHandler
             // ãÛÇ¢ÇƒÇ¢Ç»Ç©Ç¡ÇΩÇÁ1î‘Ç÷
             else if (gameManagerScript.standingMoguras[1] == null)
             {
-                sound.PlayClickSound(SEType.MoleClick);
+                BGMManagerScript.Instance.PlayClickSound(SEType.MoleClick);
 
                 gameManagerScript.standingMoguras[1] = this.gameObject;
                 isStanding = true;
