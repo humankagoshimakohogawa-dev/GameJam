@@ -47,7 +47,7 @@ public class SoundManager : MonoBehaviour
         DontDestroyOnLoad(this.gameObject);
 
         //-----------------------------------------------------------------------------------------
-        // 自身が持っているオーディオソースを取得, 配列にして複数取得できるように
+        // 自身が持っているオーディオソースを取得、配列にして複数取得できるように
         AudioSource[] sources = GetComponents<AudioSource>();
 
         // オーディオソースを1つ以上取得できているなら、最初に取得したソースをBGM用に使用
@@ -58,7 +58,7 @@ public class SoundManager : MonoBehaviour
 
         // オーディオソースを2つ以上取得できているなら、次に取得したソースをSE用に使用
         // 2つ以上取得できていなければ新たにソースを追加して使用
-        seSource = sources.Length > 0 ? sources[0] : gameObject.AddComponent<AudioSource>();
+        seSource = sources.Length > 1 ? sources[1] : gameObject.AddComponent<AudioSource>();
 
         //-----------------------------------------------------------------------------------------
         // 現在のシーン名を取得し、それに応じたBGMを再生
