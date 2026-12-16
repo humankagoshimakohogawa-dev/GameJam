@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using static BGMManagerScript;
 
 public class GameManagerFScript : MonoBehaviour
 {

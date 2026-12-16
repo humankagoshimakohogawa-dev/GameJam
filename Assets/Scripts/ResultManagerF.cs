@@ -36,7 +36,7 @@ public class ResultManagerF : MonoBehaviour
         // クリアタイム表示
         int min = Mathf.FloorToInt(time / 60f);
         int sec = Mathf.FloorToInt(time % 60f);
-        time_Text.text = $"TIME {min:00}:{sec:00}";
+        time_Text.text = $"クリアタイム {min:00}:{sec:00}";
 
         //-----------------------------------
         // ベストタイム更新
@@ -73,7 +73,7 @@ public class ResultManagerF : MonoBehaviour
         {
             best_min[i] = Mathf.FloorToInt(best_time[i] / 60f);
             best_sec[i] = Mathf.FloorToInt(best_time[i] % 60f);
-            best_time_Text[i].text = $"BEST_TIME{i}位 {best_min[i]:00}:{best_sec[i]:00}";
+            best_time_Text[i].text = $"{i}位 {best_min[i]:00}:{best_sec[i]:00}";
         }
 
     }

@@ -98,7 +98,7 @@ public class SoundManager : MonoBehaviour
     {
         if (seClip[seType] == null) { return; }
 
-        // ソースにセットされたBGMを再生
+        // ソースに効果音をセットして再生
         seSource.PlayOneShot(seClip[seType]);
     }
 

@@ -49,7 +49,7 @@ public class GameTimerPAKURI : MonoBehaviour
         int min = Mathf.FloorToInt(elapsedTime / 60f);
         int sec = Mathf.FloorToInt(elapsedTime % 60f);
 
-        timeText.text = $"Time {min:00}:{sec:00}";
+        timeText.text = $"Œo‰ßŽžŠÔ {min:00}:{sec:00}";
 
         //timeText.text = "Œo‰ßŽžŠÔ : " + elapsedTime.ToString("F2");
     }

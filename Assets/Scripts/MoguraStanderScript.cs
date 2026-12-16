@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using static BGMManagerScript;
 
 public class MoguraStanderScript : MonoBehaviour, IPointerClickHandler
 {
